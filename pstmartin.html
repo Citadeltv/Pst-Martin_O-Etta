@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ <title>PST Martin O. Etta — Digital Library</title>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+ <style>
+   * { margin: 0; padding: 0; box-sizing: border-box; }
+   body { font-family: 'Inter', sans-serif; background: #faf9f7; color: #1a1a2e; }
+   h1,h2,h3 { font-family: 'Playfair Display', serif; }
+
+/* NAV */nav {position: sticky; top: 0; z-index: 100;background: rgba(250,249,247,0.85); backdrop-filter: blur(12px);border-bottom: 1px solid #e8e0d5; padding: 0 24px;}.nav-inner {max-width: 1100px; margin: auto;display: flex; align-items: center; justify-content: space-between; height: 64px;}.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }.nav-logo-icon {width: 36px; height: 36px; border-radius: 10px;background: #1e3a6e; display: flex; align-items: center; justify-content: center;}.nav-logo-icon svg { width: 18px; height: 18px; fill: white; }.nav-logo span { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; }.nav-links { display: flex; gap: 8px; }.nav-links a {padding: 6px 14px; border-radius: 8px; text-decoration: none;color: #666; font-size: 14px; font-weight: 500; transition: all 0.2s;}.nav-links a, .nav-links a.active { background: #e8e0d5; color: #1a1a2e; }.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }.mobile-menu {display: none; flex-direction: column; gap: 4px;padding: 12px 24px 16px; border-top: 1px solid #e8e0d5;}.mobile-menu.open { display: flex; }.mobile-menu a {padding: 10px 14px; border-radius: 8px; text-decoration: none;color: #555; font-size: 15px; font-weight: 500;}.mobile-menu a { background: #e8e0d5; color: #1a1a2e; }
+
+/* HERO */.hero {position: relative; overflow: hidden;padding: 80px 24px 100px;background: linear-gradient(135deg, rgba(30,58,110,0.04) 0%, #faf9f7 50%, rgba(210,140,50,0.05) 100%);}.hero-inner { max-width: 1100px; margin: auto; }.hero-tag {font-size: 12px; font-weight: 600; letter-spacing: 0.2em;text-transform: uppercase; color: #c87d2f; margin-bottom: 16px;}.hero h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.1; margin-bottom: 20px; }.hero h1 span { color: rgba(30,58,110,0.65); }.hero p { font-size: 18px; color: #666; max-width: 500px; line-height: 1.7; margin-bottom: 32px; }.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }.btn {display: inline-flex; align-items: center; gap: 8px;padding: 12px 24px; border-radius: 50px; font-size: 15px;font-weight: 600; text-decoration: none; cursor: pointer;transition: all 0.2s; border: none;}.btn-primary { background: #1e3a6e; color: white; }.btn-primary { background: #162d55; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(30,58,110,0.3); }.btn-outline { background: transparent; color: #1e3a6e; border: 2px solid #1e3a6e; }.btn-outline { background: #1e3a6e; color: white; transform: translateY(-1px); }.hero-deco1 { position: absolute; top: 60px; right: 40px; width: 280px; height: 280px; background: rgba(210,140,50,0.06); border-radius: 50%; filter: blur(40px); pointer-events: none; }.hero-deco2 { position: absolute; bottom: 20px; right: 160px; width: 180px; height: 180px; background: rgba(30,58,110,0.05); border-radius: 50%; filter: blur(30px); pointer-events: none; }
+
+/* STATS */.stats { border-top: 1px solid #e8e0d5; border-bottom: 1px solid #e8e0d5; background: rgba(232,224,213,0.2); padding: 40px 24px; }.stats-inner { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; text-align: center; }.stats div p { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #1e3a6e; }.stats div p { font-size: 13px; color: #888; margin-top: 4px; }
+
+/* SECTIONS */section.content { max-width: 1100px; margin: 0 auto; padding: 64px 24px; }.section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #c87d2f; margin-bottom: 6px; }.section-title { font-size: clamp(24px, 4vw, 34px); margin-bottom: 32px; }.section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }.view-all { font-size: 14px; color: #888; text-decoration: none; display: flex; align-items: center; gap: 4px; }.view-all { color: #1a1a2e; }
+
+/* AUDIO CARDS */.audio-list { display: flex; flex-direction: column; gap: 16px; }.audio-card {background: white; border: 1px solid #e8e0d5; border-radius: 16px;display: flex; overflow: hidden; transition: box-shadow 0.2s;}.audio-card { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }.audio-thumb {width: 120px; flex-shrink: 0;background: linear-gradient(135deg, rgba(30,58,110,0.12), rgba(210,140,50,0.1));display: flex; align-items: center; justify-content: center; position: relative;}.play-btn {width: 52px; height: 52px; border-radius: 50%;background: rgba(30,58,110,0.9); border: none; cursor: pointer;display: flex; align-items: center; justify-content: center;transition: transform 0.2s; color: white;}.play-btn { transform: scale(1.1); }.play-btn svg { width: 22px; height: 22px; fill: white; margin-left: 3px; }.audio-body { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }.audio-body h3 { font-size: 17px; margin-bottom: 6px; }.audio-body p { font-size: 13px; color: #888; margin-bottom: 12px; line-clamp: 2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }.audio-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }.audio-info { display: flex; gap: 14px; font-size: 12px; color: #aaa; }.badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; background: #e8e0d5; color: #555; }.btn-sm {padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;background: white; border: 1.5px solid #e8e0d5; color: #444;text-decoration: none; display: inline-flex; align-items: center; gap: 5px;cursor: pointer; transition: all 0.15s;}.btn-sm { border-color: #1e3a6e; color: #1e3a6e; }
+
+/* BOOK CARDS */.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }.book-card {background: white; border: 1px solid #e8e0d5; border-radius: 16px;overflow: hidden; transition: box-shadow 0.2s; display: flex; flex-direction: column;}.book-card { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }.book-cover {height: 180px;background: linear-gradient(135deg, rgba(30,58,110,0.12), rgba(210,140,50,0.08));display: flex; flex-direction: column; align-items: center; justify-content: center;color: rgba(30,58,110,0.35); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;position: relative;}.book-cover svg { width: 44px; height: 44px; margin-bottom: 8px; }.book-cover img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }.book-cover .badge { position: absolute; top: 10px; right: 10px; }.book-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }.book-body h3 { font-size: 16px; margin-bottom: 4px; }.book-body .author { font-size: 12px; color: #888; margin-bottom: 8px; }.book-body .desc { font-size: 13px; color: #999; flex: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; margin-bottom: 12px; }.book-actions { display: flex; gap: 8px; margin-top: auto; }.book-actions .btn-sm { flex: 1; justify-content: center; }.btn-sm-primary { background: #1e3a6e; color: white; border-color: #1e3a6e; }.btn-sm-primary { background: #162d55; }
+
+/* CTA */.cta-section { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }.cta-box {background: linear-gradient(135deg, #1e3a6e, #162d55);border-radius: 24px; padding: 60px 40px; text-align: center; color: white;}.cta-box h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 12px; }.cta-box p { color: rgba(255,255,255,0.75); max-width: 420px; margin: 0 auto 28px; line-height: 1.7; }.cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }.btn-white { background: white; color: #1e3a6e; }.btn-white { background: #f0f0f0; transform: translateY(-1px); }
+
+/* FOOTER */footer { border-top: 1px solid #e8e0d5; padding: 32px 24px; text-align: center; }footer p { font-size: 13px; color: #aaa; }footer p { font-family: 'Playfair Display', serif; font-size: 16px; color: #555; margin-bottom: 4px; }
+
+/* PAGE SECTIONS (hidden by default) */.page { display: none; }.page.active { display: block; }
+
+/* FULL AUDIO/BOOK LIBRARY */.library-header { max-width: 1100px; margin: 0 auto; padding: 48px 24px 24px; }.library-header h1 { font-size: clamp(26px,5vw,40px); margin-bottom: 6px; }.library-header p { color: #888; font-size: 14px; }.filter-bar { max-width: 1100px; margin: 0 auto; padding: 0 24px 28px; display: flex; gap: 12px; flex-wrap: wrap; }.filter-bar input {flex: 1; min-width: 200px; padding: 9px 16px 9px 40px; border: 1.5px solid #e8e0d5;border-radius: 10px; font-size: 14px; background: white; outline: none; font-family: inherit;}.filter-bar input { border-color: #1e3a6e; }.search-wrap { position: relative; flex: 1; }.search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #aaa; }.filter-bar select {padding: 9px 16px; border: 1.5px solid #e8e0d5; border-radius: 10px;font-size: 14px; background: white; outline: none; font-family: inherit; cursor: pointer;}.library-body { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+
+/* CONTACT */.contact-section { max-width: 600px; margin: 0 auto; padding: 64px 24px; text-align: center; }.contact-section h1 { font-size: 36px; margin-bottom: 12px; }.contact-section p { color: #666; margin-bottom: 32px; line-height: 1.7; }.contact-card { background: white; border: 1px solid #e8e0d5; border-radius: 16px; padding: 32px; text-align: left; }.contact-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0ebe4; }.contact-item { border-bottom: none; }.contact-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(30,58,110,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }.contact-icon svg { width: 18px; height: 18px; color: #1e3a6e; }.contact-item span { font-size: 13px; color: #888; display: block; }.contact-item strong { font-size: 15px; }
+
+@media (max-width: 768px) {.nav-links { display: none; }.hamburger { display: block; }.stats-inner { grid-template-columns: repeat(2,1fr); }.audio-thumb { width: 80px; }.hero { padding: 60px 20px 80px; }}</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+ <div class="nav-inner">
+   <a href="#" class="nav-logo" onclick="showPage('home')">
+     <div class="nav-logo-icon">
+       <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1010 17V7h2V3h2z"/></svg>
+     </div>
+     <span>PST Martin O. Etta</span>
+   </a>
+   <div class="nav-links">
+   <a href="#" onclick="showPage('login');return false;">🔐 Login</a>
+   <a href="#" onclick="showPage('signup');return false;">📝 Signup</a>
+   <a href="#" onclick="showPage('login');return false;">
+   ⚙ Admin Login
+   </a>
+     <a href="#" class="active" id="nav-home" onclick="showPage('home');return false;">Home</a>
+     <a href="#" id="nav-audio" onclick="showPage('audio');return false;">Audio Messages</a>
+     <a href="#" id="nav-books" onclick="showPage('books');return false;">Books</a>
+     <a href="#" id="nav-contact" onclick="showPage('contact');return false;">Contact</a>
+
+   </div>
+   <button class="hamburger" onclick="toggleMenu()">
+     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+       <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+     </svg>
+   </button>
+ </div>
+ <div class="mobile-menu" id="mobileMenu">
+ <a href="#" onclick="showPage('login');toggleMenu();return false;">🔐 Login</a>
+ <a href="#" onclick="showPage('signup');toggleMenu();return false;">📝 Signup</a>
+ <p id="adminStatus">Please login first</p>
+
+ <button class="btn btn-outline" onclick="showPage('login')">
+ Login as Admin
+ </button>
+
+ <button class="btn btn-primary" onclick="logout()">
+ Logout
+ </button>
+   <a href="#" onclick="showPage('home');toggleMenu();return false;">Home</a>
+   <a href="#" onclick="showPage('audio');toggleMenu();return false;">Audio Messages</a>
+   <a href="#" onclick="showPage('books');toggleMenu();return false;">Books</a>
+   <a href="#" onclick="showPage('contact');toggleMenu();return false;">Contact</a>
+ </div>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+
+<div class="page active" id="page-home">
+
+ <div class="hero">
+   <div class="hero-deco1"></div>
+   <div class="hero-deco2"></div>
+   <div class="hero-inner">
+     <p class="hero-tag">Faith · Word · Life</p>
+     <h1>Listen, Learn<br><span>&amp; Grow in Faith</span></h1>
+     <p>Access powerful audio messages and inspiring books from Pastor Martin O. Etta. Download, listen, and read — anytime, anywhere.</p>
+     <div class="hero-btns">
+       <a href="#" class="btn btn-primary" onclick="showPage('audio');return false;">
+         🎧 Browse Audio
+       </a>
+       <a href="#" class="btn btn-outline" onclick="showPage('books');return false;">
+         📚 Browse Books
+       </a>
+     </div>
+   </div>
+ </div>
+
+ <div class="stats">
+   <div class="stats-inner">
+     <div><p id="stat-audio">0+</p><p>Audio Messages</p></div>
+     <div><p id="stat-books">0+</p><p>Books Available</p></div>
+     <div><p>Free</p><p>Always Free</p></div>
+     <div><p>24/7</p><p>Access Anytime</p></div>
+   </div>
+ </div>
+
+ <!-- Recent Audio -->
+
+ <section class="content">
+   <div class="section-header">
+     <div>
+       <p class="section-label">Latest</p>
+       <h2 class="section-title">Audio Messages</h2>
+     </div>
+     <a href="#" class="view-all" onclick="showPage('audio');return false;">View all →</a>
+   </div>
+   <div class="audio-list" id="home-audio-list"></div>
+ </section>
+
+ <!-- Recent Books -->
+
+ <section class="content" style="padding-top:0">
+   <div class="section-header">
+     <div>
+       <p class="section-label">Library</p>
+       <h2 class="section-title">Books &amp; Resources</h2>
+     </div>
+     <a href="#" class="view-all" onclick="showPage('books');return false;">View all →</a>
+   </div>
+   <div class="book-grid" id="home-book-grid"></div>
+ </section>
+
+ <div class="cta-section">
+   <div class="cta-box">
+     <h2>Never Miss a Message</h2>
+     <p>Browse our full library of audio messages and books. All content is free to download and share.</p>
+     <div class="cta-btns">
+       <a href="#" class="btn btn-white" onclick="showPage('audio');return false;">🎧 Audio Library</a>
+       <a href="#" class="btn btn-white" onclick="showPage('books');return false;">📚 Book Library</a>
+     </div>
+   </div>
+ </div>
+
+</div>
+
+<!-- ========== AUDIO PAGE ========== -->
+
+<div class="page" id="page-audio">
+ <div class="library-header">
+   <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
+     <div style="width:42px;height:42px;border-radius:12px;background:rgba(30,58,110,0.1);display:flex;align-items:center;justify-content:center;font-size:20px">🎧</div>
+     <div>
+       <h1>Audio Messages</h1>
+       <p id="audio-count">Loading...</p>
+     </div>
+   </div>
+ </div>
+ <div class="filter-bar">
+   <div class="search-wrap">
+     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+     <input type="text" id="audio-search" placeholder="Search messages..." oninput="renderAudio()"/>
+   </div>
+   <select id="audio-cat" onchange="renderAudio()">
+     <option value="all">All Categories</option>
+     <option value="sermon">Sermon</option>
+     <option value="bible_study">Bible Study</option>
+     <option value="prayer">Prayer</option>
+     <option value="worship">Worship</option>
+     <option value="testimony">Testimony</option>
+     <option value="conference">Conference</option>
+     <option value="other">Other</option>
+   </select>
+ </div>
+ <div class="library-body"><div class="audio-list" id="full-audio-list"></div></div>
+</div>
+
+<!-- ========== BOOKS PAGE ========== -->
+
+<div class="page" id="page-books">
+ <div class="library-header">
+   <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
+     <div style="width:42px;height:42px;border-radius:12px;background:rgba(30,58,110,0.1);display:flex;align-items:center;justify-content:center;font-size:20px">📚</div>
+     <div>
+       <h1>Book Library</h1>
+       <p id="books-count">Loading...</p>
+     </div>
+   </div>
+ </div>
+ <div class="filter-bar">
+   <div class="search-wrap">
+     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+     <input type="text" id="book-search" placeholder="Search books..." oninput="renderBooks()"/>
+   </div>
+   <select id="book-cat" onchange="renderBooks()">
+     <option value="all">All Categories</option>
+     <option value="devotional">Devotional</option>
+     <option value="theology">Theology</option>
+     <option value="bible_study">Bible Study</option>
+     <option value="christian_living">Christian Living</option>
+     <option value="prayer">Prayer</option>
+     <option value="leadership">Leadership</option>
+     <option value="youth">Youth</option>
+     <option value="other">Other</option>
+   </select>
+ </div>
+ <div class="library-body"><div class="book-grid" id="full-book-grid"></div></div>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+
+<div class="page" id="page-contact">
+ <div class="contact-section">
+   <h1>Get In Touch</h1>
+   <p>Reach out to Pastor Martin O. Etta for speaking engagements, partnerships, or general enquiries.</p>
+   <div class="contact-card">
+     <div class="contact-item">
+       <div class="contact-icon">
+         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+       </div>
+       <div><span>Email</span><strong>info@pstmartinetta.com</strong></div>
+     </div>
+     <div class="contact-item">
+       <div class="contact-icon">
+         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+       </div>
+       <div><span>Phone</span><strong>+234 000 000 0000</strong></div>
+     </div>
+     <div class="contact-item">
+       <div class="contact-icon">
+         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+       </div>
+       <div><span>Location</span><strong>Nigeria</strong></div>
+     </div>
+   </div>
+ </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+ <p>PST Martin O. Etta</p>
+ <p>Spreading the Word through audio and print</p>
+</footer>
+
+<script>
+ // ============================================================
+ // AUDIO DATA — Add your messages here!
+ // Copy this block and fill in your own details.
+ // audio_url: direct link to your MP3 (Google Drive, Dropbox, etc.)
+ // ============================================================
+ const audioData = [
+   {
+     title: "Faith That Moves Mountains",
+     speaker: "Pastor Martin O. Etta",
+     description: "A powerful message about unwavering faith in God's promises.",
+     category: "sermon",
+     duration: "48:20",
+     date: "2024-06-01",
+     audio_url: "" // <-- paste your audio link here
+   },
+   {
+     title: "The Power of Prayer",
+     speaker: "Pastor Martin O. Etta",
+     description: "Understanding the depth and impact of a consistent prayer life.",
+     category: "prayer",
+     duration: "35:10",
+     date: "2024-05-15",
+     audio_url: "" // <-- paste your audio link here
+   },
+   {
+     title: "Walking in the Spirit",
+     speaker: "Pastor Martin O. Etta",
+     description: "How to live daily in alignment with the Holy Spirit.",
+     category: "bible_study",
+     duration: "52:45",
+     date: "2024-04-20",
+     audio_url: "" // <-- paste your audio link here
+   }
+ ];
+
+ // ============================================================
+ // BOOK DATA — Add your books here!
+ // pdf_url: direct link to your PDF (Google Drive, Dropbox, etc.)
+ // ============================================================
+ const bookData = [
+   {
+     title: "Grace Upon Grace",
+     author: "Pastor Martin O. Etta",
+     description: "A devotional exploring God's unending grace in everyday life.",
+     category: "devotional",
+     pages: 120,
+     cover_url: "", // <-- paste cover image link (optional)
+     pdf_url: ""    // <-- paste your PDF link here
+   },
+   {
+     title: "Foundations of Faith",
+     author: "Pastor Martin O. Etta",
+     description: "Building a solid spiritual foundation through the Word of God.",
+     category: "theology",
+     pages: 200,
+     cover_url: "",
+     pdf_url: ""
+   },
+   {
+     title: "Youth on Fire",
+     author: "Pastor Martin O. Etta",
+     description: "Igniting passion for God in the hearts of young people.",
+     category: "youth",
+     pages: 95,
+     cover_url: "",
+     pdf_url: ""
+   },
+   {
+     title: "Leaders After God's Heart",
+     author: "Pastor Martin O. Etta",
+     description: "Biblical principles for godly leadership in every sphere of life.",
+     category: "leadership",
+     pages: 175,
+     cover_url: "",
+     pdf_url: ""
+   }
+ ];
+
+ // ============================================================
+ // RENDERING
+ // ============================================================
+ const catLabels = {
+   sermon:"Sermon", bible_study:"Bible Study", prayer:"Prayer", worship:"Worship",
+   testimony:"Testimony", conference:"Conference", devotional:"Devotional",
+   theology:"Theology", christian_living:"Christian Living",
+   leadership:"Leadership", youth:"Youth", other:"Other"
+ };
+
+ function audioCardHTML(msg) {
+   return `
+     <div class="audio-card">
+       <div class="audio-thumb">
+         ${msg.cover_url ? `<img src="${msg.cover_url}" alt="${msg.title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"/>` : ''}
+         <button class="play-btn" onclick="toggleAudio(this, '${msg.audio_url}')">
+           <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+         </button>
+       </div>
+       <div class="audio-body">
+         <div>
+           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px">
+             <h3>${msg.title}</h3>
+             <span class="badge">${catLabels[msg.category] || 'Other'}</span>
+           </div>
+           ${msg.description ? `<p>${msg.description}</p>` : ''}
+         </div>
+         <div class="audio-meta">
+           <div class="audio-info">
+             ${msg.speaker ? `<span>👤 ${msg.speaker}</span>` : ''}
+             ${msg.duration ? `<span>⏱ ${msg.duration}</span>` : ''}
+             ${msg.date ? `<span>📅 ${new Date(msg.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span>` : ''}
+           </div>
+           ${msg.audio_url ? `<a href__="${msg.audio_url}" download class="btn-sm">⬇ Download</a>` : '<span style="font-size:12px;color:#ccc">No audio yet</span>'}
+         </div>
+       </div>
+     </div>
+   `;
+ }
+
+ function bookCardHTML(book) {
+   return `
+     <div class="book-card">
+       <div class="book-cover">
+         ${book.cover_url ? `<img src="${book.cover_url}" alt="${book.title}"/>` : `<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg><span>PDF Book</span>`}
+         <span class="badge">${catLabels[book.category] || 'Other'}</span>
+       </div>
+       <div class="book-body">
+         <h3>${book.title}</h3>
+         ${book.author ? `<p class="author">👤 ${book.author}</p>` : ''}
+         ${book.description ? `<p class="desc">${book.description}</p>` : ''}
+         <div class="book-actions">
+           ${book.pdf_url ? `<a href__="${book.pdf_url}" target="_blank" class="btn-sm">📖 Read</a>
+           <a href__="${book.pdf_url}" download class="btn-sm btn-sm-primary">⬇ Download</a>` : '<span style="font-size:12px;color:#ccc">No PDF yet</span>'}
+         </div>
+       </div>
+     </div>
+   `;
+ }
+
+ function renderAudio() {
+   const search = (document.getElementById('audio-search')?.value || '').toLowerCase();
+   const cat = document.getElementById('audio-cat')?.value || 'all';
+   const filtered = audioData.filter(m =>
+     (cat === 'all' || m.category === cat) &&
+     (!search || m.title.toLowerCase().includes(search) || (m.speaker||'').toLowerCase().includes(search) || (m.description||'').toLowerCase().includes(search))
+   );
+   const el = document.getElementById('full-audio-list');
+   if (el) el.innerHTML = filtered.length ? filtered.map(audioCardHTML).join('') : '<p style="text-align:center;padding:60px;color:#aaa">No messages found.</p>';
+   document.getElementById('audio-count').textContent = `${audioData.length} messages available`;
+ }
+
+ function renderBooks() {
+   const search = (document.getElementById('book-search')?.value || '').toLowerCase();
+   const cat = document.getElementById('book-cat')?.value || 'all';
+   const filtered = bookData.filter(b =>
+     (cat === 'all' || b.category === cat) &&
+     (!search || b.title.toLowerCase().includes(search) || (b.author||'').toLowerCase().includes(search) || (b.description||'').toLowerCase().includes(search))
+   );
+   const el = document.getElementById('full-book-grid');
+   if (el) el.innerHTML = filtered.length ? filtered.map(bookCardHTML).join('') : '<p style="text-align:center;padding:60px;color:#aaa">No books found.</p>';
+   document.getElementById('books-count').textContent = `${bookData.length} books available`;
+ }
+
+ function renderHome() {
+   document.getElementById('stat-audio').textContent = audioData.length + '+';
+   document.getElementById('stat-books').textContent = bookData.length + '+';
+   document.getElementById('home-audio-list').innerHTML = audioData.slice(0,3).map(audioCardHTML).join('');
+   document.getElementById('home-book-grid').innerHTML = bookData.slice(0,4).map(bookCardHTML).join('');
+ }
+
+ // ============================================================
+ // NAVIGATION
+ // ============================================================
+ function showPage(page) {
+ 
+ document.querySelectorAll('.page')
+ .forEach(p=>p.classList.remove('active'));
+ 
+ 
+ let target=document.getElementById('page-'+page);
+ 
+ 
+ if(target){
+ target.classList.add('active');
+ }
+ 
+ 
+ document.querySelectorAll('.nav-links a')
+ .forEach(a=>a.classList.remove('active'));
+ 
+ 
+ let navEl=document.getElementById('nav-'+page);
+ 
+ if(navEl){
+ navEl.classList.add('active');
+ }
+ 
+ 
+ window.scrollTo(0,0);
+ 
+ if(page==="audio") renderAudio();
+ if(page==="books") renderBooks();
+ 
+ }
+
+ function toggleMenu() {
+   document.getElementById('mobileMenu').classList.toggle('open');
+ }
+
+ // Audio player toggle
+ let currentAudio = null;
+ function toggleAudio(btn, url) {
+   if (!url) { alert('No audio file added yet. Add the audio URL in the script section.'); return; }
+   if (currentAudio && currentAudio.src !== url) {
+     currentAudio.pause();
+     currentAudio = null;
+   }
+   if (!currentAudio) {
+     currentAudio = new Audio(url);
+     currentAudio.play();
+     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+     currentAudio.onended = () => {
+       btn.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>';
+       currentAudio = null;
+     };
+   } else {
+     currentAudio.pause();
+     currentAudio = null;
+     btn.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>';
+   }
+ }
+// PASSWORD SHOW / HIDE
+
+function togglePassword(id, btn){
+
+const password = document.getElementById(id);
+
+if(password.type === "password"){
+
+password.type = "text";
+btn.innerHTML = "Hide";
+
+}else{
+
+password.type = "password";
+btn.innerHTML = "Show";
+
+}
+
+}
+ // Init
+ renderHome();
+</script>
+
+<!-- ADDED: Firebase Authentication + Admin System -->
+
+<div class="page" id="page-signup">
+<section class="content">
+<h1>Create Account</h1>
+<div class="card">
+<input id="signupName" placeholder="Name">
+<input id="signupEmail" placeholder="Email">
+<div style="position:relative;">
+<input 
+id="signupPassword" 
+type="password" 
+placeholder="Password"
+style="width:100%;padding:12px;padding-right:80px;margin:10px 0;"
+>
+
+<button 
+type="button"
+onclick="togglePassword('signupPassword', this)"
+style="
+position:absolute;
+right:10px;
+top:18px;
+border:none;
+background:none;
+cursor:pointer;
+color:#1e3a6e;">Show</button>
+
+</div>
+<button class="btn btn-primary" onclick="signup()">Signup</button>
+</div>
+</section>
+</div>
+
+<div class="page" id="page-login">
+
+<section class="content">
+
+<h1>Login</h1>
+
+<div class="card">
+
+<inputid="loginEmail"placeholder="Email"style="width:100%;padding:12px;margin:10px 0;"
+
+
+
+<div style="position:relative;">
+
+<inputid="loginPassword"type="password"placeholder="Password"style="width:100%;padding:12px;padding-right:80px;margin:10px 0;"
+
+
+
+<button 
+type="button"
+onclick="togglePassword('loginPassword', this)"
+style="
+position:absolute;
+right:10px;
+top:18px;
+border:none;
+background:none;
+cursor:pointer;
+color:#1e3a6e;">Show</button>
+
+</div>
+
+<button 
+class="btn btn-primary"
+onclick="login()">🔐 Login</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+
+<div class="page" id="page-admin">
+<section class="content">
+<h1>Admin Dashboard</h1>
+<div class="card">
+
+<input id="adminTitle" 
+placeholder="Title"
+style="width:100%;padding:12px;margin:10px">
+
+<select id="adminType"
+style="width:100%;padding:12px;margin:10px">
+
+<option value="audio">Audio Message</option>
+
+<option value="book">PDF Book</option>
+
+</select>
+
+<input 
+id="adminFile"
+type="file"
+accept="audio/*,application/pdf"
+style="margin:10px">
+
+<button 
+class="btn btn-primary"
+onclick="uploadContent()">
+
+Upload
+
+</button>
+
+</div>
+
+<h2 style="margin-top:30px">
+Manage Uploads
+</h2>
+
+<div id="adminList"></div>
+
+</section>
+
+</div>
+<script type="module">
+
+import {initializeApp}from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,updateDoc}from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {getStorage,ref,uploadBytes,getDownloadURL}from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const firebaseConfig = {apiKey: "AIzaSyAUR7REDGNjNq56S-_LM6RSHMB26E3JT60",authDomain: "pst-martin-library.firebaseapp.com",projectId: "pst-martin-library",storageBucket: "pst-martin-library.firebasestorage.app",messagingSenderId: "51793253470",appId: "1:51793253470:web",measurementId: "G-1HKW30R7BJ"};
+
+const app=initializeApp(firebaseConfig);const auth=getAuth(app);const storage=getStorage(app);
+
+window.signup=async()=>{await createUserWithEmailAndPassword(auth,signupEmail.value,signupPassword.value);alert("Account created");};
+
+window.login=async()=>{
+
+try{
+
+await signInWithEmailAndPassword(auth,loginEmail.value,loginPassword.value);
+
+alert("Login successful");
+
+if(auth.currentUser.email==="officialceic1@gmail.com"){
+
+showPage("admin");
+
+}else{
+
+showPage("home");
+
+}
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+};
+
+window.logout=()=>{signOut(auth);alert("Logged out");};
+
+const ADMIN_EMAIL="officialceic1@gmail.com";
+
+window.uploadContent = async()=>{
+
+if(!auth.currentUser || auth.currentUser.email!==ADMIN_EMAIL){
+
+alert("Admin only");return;
+
+}
+
+const file = adminFile.files[0];
+
+if(!file){
+
+alert("Select a file first");return;
+
+}
+
+
+
+const type = adminType.value;
+
+
+
+const storageRef = ref(storage,type + "/" + file.name);
+
+
+
+await uploadBytes(storageRef,file);
+
+
+
+const fileURL = await getDownloadURL(storageRef);
+
+
+
+await addDoc(collection(db,"library"),{
+
+title: adminTitle.value,
+
+url,
+
+type,
+
+category:type==="book"? "christian_living": "sermon",
+
+speaker:type==="audio"? "Pastor Martin O. Etta": "",
+
+date Date()
+
+});
+
+alert(type==="audio"?"Audio uploaded successfully":"Book uploaded successfully");
+
+
+
+loadLibrary();
+
+async function loadAdmin(){
+
+const list = document.getElementById("adminList");
+
+list.innerHTML="Loading...";
+
+const snap = await getDocs(collection(db,"library"));
+
+list.innerHTML="";
+
+snap.forEach((item)=>{
+
+let data=item.data();
+
+list.innerHTML += `
+
+<div class="audio-card" style="padding:15px;margin:15px 0">
+
+<h3>${data.title}</h3>
+
+<p>${data.url}</p>
+
+<button 
+class="btn btn-outline"
+onclick="editContent('${item.id}','${data.title}','${data.url}')">
+
+✏ Edit
+
+</button>
+
+<button 
+class="btn btn-primary"
+onclick="deleteContent('${item.id}')">
+
+🗑 Delete
+
+</button>
+
+</div>
+
+window.deleteContent = async(id)=>{
+
+if(!confirm("Delete this content?")) return;
+
+await deleteDoc(doc(db,"library",id));
+
+alert("Deleted successfully");
+
+loadLibrary();
+
+};`;
+
+});
+
+window.editContent = async(id)=>{
+
+let newTitle = prompt("Enter new title");
+
+if(!newTitle) return;
+
+
+
+await updateDoc(doc(db,"library",id),{title});
+
+alert("Updated successfully");
+
+loadLibrary();
+
+};}
+
+};
+
+renderHome();renderAudio();
+
+}
+
+loadLibrary();</script>
+
+</body>
+</html>
